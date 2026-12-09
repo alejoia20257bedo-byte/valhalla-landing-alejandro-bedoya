@@ -2,6 +2,8 @@
 Important notes: 
 - justify-content controls horizontal alignment.
 - align-items controls vertical alignment.
+- Flexbox: (Content alignment along one main axis.) Navigation, service items, testimonial profiles, buttons and footer.
+- CSS Grid: (Structured layouts using rows and columns.) About Us, Services, FAQ, forms and testimonial columns.
 */
 
 /* ========================================
@@ -575,4 +577,184 @@ main section {
     Apply the accent color
     */
     color: var(--color-accent);
+}
+
+/* ========================================
+   15. FLUID TYPOGRAPHY
+======================================== */
+
+.hero h1 {
+    font-size: clamp(
+        var(--font-size-2xl),
+        5vw,
+        var(--font-size-3xl)
+    );
+
+    /*
+    means 5% of the viewport width:
+
+    Uses --font-size-2xl if 5vw is smaller
+    Uses 5vw if it is within the range
+    Uses --font-size-3xl if 5vw is larger
+
+    So the font size grows with the screen width 
+    but never goes below or above the two configured limits.
+    */
+
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+/* ========================================
+   16. TABLET RESPONSIVE STYLES
+======================================== */
+
+@media (min-width: 48rem) {
+    /* 768px*/
+
+    /* Header */
+    .site-header .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .nav-list {
+        gap: var(--spacing-lg);
+    }
+
+
+    /* Hero subscription form */
+    .hero .subscription-form {
+        display: grid;
+        /*The fr unit represents a fraction of the available space inside a Grid container.*/
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        /*
+        minmax(0, 1fr) — the first column takes available space but can never become smaller than 0
+        auto — the second column is only as wide as its content
+        */
+    }
+
+    .hero .subscription-form label {
+        /* grid-column: 1 / -1 means that the element extends from the first line to the last line.*/
+        /*The form contains three elements: a label, an input and a button.
+         We want the label to occupy the entire first row, 
+        while the input and button share the second row.*/
+        grid-column: 1 / -1;
+    }
+
+    .subscription-form input {
+        min-width: 0;
+    }
+
+
+    /* About Us */
+    .about .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--spacing-2xl);
+    }
+
+
+    /* Services */
+    .services .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--spacing-2xl);
+    }
+
+
+    /* FAQ and Newsletter */
+    .faq .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--spacing-2xl);
+    }
+
+}
+
+/* ========================================
+   17. DESKTOP RESPONSIVE STYLES
+======================================== */
+
+@media (min-width: 64rem) {
+    /*1024px*/
+
+    /* Section spacing */
+    main section {
+        padding-block: var(--spacing-4xl);
+    }
+
+
+    /* Typography */
+    h2 {
+        font-size: var(--font-size-2xl);
+    }
+
+
+    /* Navigation */
+    .nav-list {
+        gap: var(--spacing-xl);
+    }
+
+    .nav-list a {
+        font-size: var(--font-size-base);
+    }
+
+
+    /* Hero */
+    .hero {
+        padding-block: 8rem;
+    }
+
+    .hero .subscription-form {
+        max-width: 500px;
+    }
+
+
+    /* Two-column sections */
+    .about .container,
+    .services .container,
+    .faq .container {
+        gap: var(--spacing-3xl);
+    }
+
+
+    /* Newsletter */
+    .newsletter h3 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .newsletter .subscription-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .newsletter .subscription-form label {
+        grid-column: 1 / -1;
+    }
+
+
+    /* Testimonials */
+    .testimonials-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .testimonial-card {
+        padding: var(--spacing-xl);
+    }
+
+
+    /* Footer */
+    .site-footer .container {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
 }
