@@ -1,3 +1,9 @@
+/*
+Important notes: 
+- justify-content controls horizontal alignment.
+- align-items controls vertical alignment.
+*/
+
 /* ========================================
    1. DESIGN TOKENS
 ======================================== */
@@ -186,4 +192,387 @@ img {
     /*Unlike a border, an outline doesn't occupy space in the CSS box model and therefore doesn't change the layout.*/
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
+}
+
+/* ========================================
+   7. SHARED COMPONENTS
+======================================== */
+
+main section {
+    /*Controls the vertical padding in our website.*/
+    padding-block: var(--spacing-3xl);
+}
+
+.section-label {
+    margin-bottom: var(--spacing-md);
+}
+
+.primary-button,
+.subscription-form button {
+    /*- Allows an element to remain inline while respecting its padding and dimensions.*/
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    border: none;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    text-align: center;
+}
+
+.subscription-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.subscription-form label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.subscription-form input {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-pill);
+}
+
+.subscription-form input::placeholder {
+    /*A pseudo-element that allows us to style placeholder text.*/
+    color: var(--color-muted);
+}
+
+/* ========================================
+   8. HEADER AND NAVIGATION
+======================================== */
+
+.site-header {
+     /*Controls the vertical padding in our website.*/
+    padding-block: var(--spacing-lg);
+}
+
+.site-header .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    color: var(--color-accent);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+}
+
+/* ========================================
+   9. HERO SECTION
+======================================== */
+
+.hero {
+    text-align: center;
+    padding-block: var(--spacing-4xl);
+
+    background-image: radial-gradient(
+        ellipse at top left,
+        rgba(214, 249, 138, 0.12),
+        transparent 60%
+    );
+
+    /*
+    Creates an ellipse-shaped gradient
+    Positions its center in the top-left corner
+
+    The pale green color
+
+    214 — red amount (0–255)
+    249 — green amount (0–255)
+    138 — blue amount (0–255)
+    0.12 — opacity, from 0 (fully transparent) to 1 (fully visible)
+
+    The glow becomes fully transparent by 60% of the gradient radius
+    Outside that region, the background remains unchanged
+    */
+}
+
+.hero h1 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero p {
+    max-width: 600px;
+    margin-inline: auto;
+    margin-bottom: var(--spacing-xl);
+}
+
+.hero .subscription-form {
+    max-width: 450px;
+    /* automatically calculates the start and end margins of an element.*/
+    margin-inline: auto;
+}
+
+.hero .subscription-form label {
+    text-align: left;
+}
+
+/* ========================================
+   10. ABOUT US SECTION
+======================================== */
+
+.about .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.about h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.about p {
+    margin-bottom: var(--spacing-lg);
+}
+
+.about-image {
+    width: 100%;
+    /*keeps the element at a width-to-height ratio of 4:3. For example, 400px wide becomes 300px high.*/
+    aspect-ratio: 4 / 3;
+    /* controls an <img> or <video> inside that box. It scales/crops it to fill the box without distortion.*/
+    object-fit: cover;
+    border-radius: var(--radius-card);
+}
+
+/* ========================================
+   11. SERVICES SECTION
+======================================== */
+
+.services .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.services h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    padding: 0;
+    list-style: none;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    /*tells a flex item not to shrink when there isn’t enough horizontal (or vertical) space in the flex container.*/
+    flex-shrink: 0;
+}
+
+.service-item h3 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.service-item p {
+    font-size: var(--font-size-sm);
+}
+
+/* ========================================
+   12. FAQ AND NEWSLETTER SECTION
+======================================== */
+
+.faq .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+}
+
+.faq-content h2 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.faq-item {
+    padding-block: var(--spacing-md);
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+}
+
+.faq-item summary::marker {
+    /*
+    This changes the FAQ <summary> marker color to the site’s accent color.
+     <summary> is normally rendered with a ▼ or ▶ triangle, 
+    and summary::marker styles that triangle.
+    */
+    color: var(--color-accent);
+}
+
+.faq-item p {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.newsletter h3 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.newsletter p {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ========================================
+   13. TESTIMONIALS SECTION
+======================================== */
+
+.testimonials h2 {
+    margin-bottom: var(--spacing-xl);
+}
+
+.testimonials-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.testimonial-card {
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+.testimonial-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.testimonial-profile h3 {
+    font-size: var(--font-size-base);
+}
+
+.testimonial-profile p {
+    font-size: var(--font-size-sm);
+}
+
+.testimonial-card blockquote p {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.testimonial-card:first-child {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.testimonial-card:first-child p {
+    /*:first-child selects an element only when it is the first child of its parent. in this case will be amelia*/
+    color: var(--color-on-accent);
+}
+
+.testimonial-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+.testimonial-controls a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    text-decoration: none;
+}
+
+/* ========================================
+   14. FOOTER
+======================================== */
+
+.site-footer {
+    padding-block: var(--spacing-xl);
+    background-color: var(--color-footer);
+}
+
+.site-footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: var(--font-size-sm);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+}
+
+.footer-links li:last-child a {
+    /*
+    Find .footer-links
+    Find an <li> that is its parent’s last child
+    Find an <a> inside that <li>
+    Apply the accent color
+    */
+    color: var(--color-accent);
 }
