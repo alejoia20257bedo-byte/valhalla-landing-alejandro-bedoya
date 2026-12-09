@@ -1,0 +1,1 @@
+Write a basic template with the html code and its content, easy to understand and explain, also do not write the Design tokens and mobile-first CSS and Responsive design and interactions yet. I asked and I have permission to write the code and its content in English
