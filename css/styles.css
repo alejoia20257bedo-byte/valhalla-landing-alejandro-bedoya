@@ -1,0 +1,189 @@
+/* ========================================
+   1. DESIGN TOKENS
+======================================== */
+
+:root {
+    /* Colors */
+    --color-bg: #0D121C;
+    --color-surface: #1C2333;
+    --color-footer: #1E293B;
+    --color-accent: #D6F98A;
+    --color-text: #FFFFFF;
+    --color-muted: #8A93A6;
+    --color-on-accent: #0D121C;
+    --color-error: #FF6B6B;
+
+    /* Typography */
+    --font-primary: "Inter", sans-serif;
+
+    /* Font sizes */
+    /*Relative to the root element's font size*/
+    /* controls how large the text is.*/
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 3rem;
+
+    /* Font weights */
+    /*controls how thick or bold the text is.*/
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Line heights */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.6;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+    --spacing-4xl: 6rem;
+
+    /* Border radius */
+    --radius-pill: 999px;
+    --radius-card: 24px;
+
+    /* Layout */
+    --container-width: 1120px;
+    --container-padding: 1.25rem;
+}
+
+
+/* ========================================
+   2. CSS RESET
+======================================== */
+
+/*The universal selector * targets all elements, while ::before and ::after target their generated pseudo-elements.*/
+*,
+*::before,
+*::after {
+    /*Padding and borders are included within the declared width.*/
+    box-sizing: border-box;
+}
+
+/*Browsers automatically apply default styles to HTML elements. For example, headings and paragraphs have margins, and the body typically has an 8px margin.*/
+/*A CSS reset removes or normalizes selected default styles so that we can control the appearance ourselves.*/
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+    margin: 0;
+}
+
+
+/* ========================================
+   3. GLOBAL STYLES
+======================================== */
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   4. TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3 {
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+h1 {
+    font-size: var(--font-size-2xl);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+}
+
+p {
+    color: var(--color-muted);
+}
+
+
+/* ========================================
+   5. REUSABLE CLASSES
+======================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    /*Centers the container horizontally.*/
+    margin-inline: auto;
+    /*Adds internal space on both horizontal sides.*/
+    padding-inline: var(--container-padding);
+}
+
+.highlight {
+    color: var(--color-accent);
+}
+
+.section-label {
+    /*makes an element behave like text or a link while allowing width, height, and margins/padding like a block element.*/
+    display: inline-block;
+    color: var(--color-accent);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   6. GLOBAL ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+    /*When someone navigates the website using the Tab key, they should be able to identify which element currently has keyboard focus.*/
+    /*Unlike a border, an outline doesn't occupy space in the CSS box model and therefore doesn't change the layout.*/
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
