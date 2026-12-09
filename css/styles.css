@@ -1,0 +1,1068 @@
+/*
+Important notes: 
+- justify-content controls horizontal alignment.
+- align-items controls vertical alignment.
+- Flexbox: (Content alignment along one main axis.) Navigation, service items, testimonial profiles, buttons and footer.
+- CSS Grid: (Structured layouts using rows and columns.) About Us, Services, FAQ, forms and testimonial columns.
+*/
+
+/* ========================================
+   1. DESIGN TOKENS
+======================================== */
+
+:root {
+    /* Colors */
+    --color-bg: #0D121C;
+    --color-surface: #1C2333;
+    --color-footer: #1E293B;
+    --color-accent: #D6F98A;
+    --color-text: #FFFFFF;
+    --color-muted: #8A93A6;
+    --color-on-accent: #0D121C;
+    --color-error: #FF6B6B;
+
+    /* Typography */
+    --font-primary: "Inter", sans-serif;
+
+    /* Font sizes */
+    /*Relative to the root element's font size*/
+    /* controls how large the text is.*/
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 3rem;
+
+    /* Font weights */
+    /*controls how thick or bold the text is.*/
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Line heights */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.6;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+    --spacing-4xl: 6rem;
+
+    /* Border radius */
+    --radius-pill: 999px;
+    --radius-card: 24px;
+
+    /* Layout */
+    --container-width: 1120px;
+    --container-padding: 1.25rem;
+}
+
+
+/* ========================================
+   2. CSS RESET
+======================================== */
+
+/*The universal selector * targets all elements, while ::before and ::after target their generated pseudo-elements.*/
+*,
+*::before,
+*::after {
+    /*Padding and borders are included within the declared width.*/
+    box-sizing: border-box;
+}
+
+/*Browsers automatically apply default styles to HTML elements. For example, headings and paragraphs have margins, and the body typically has an 8px margin.*/
+/*A CSS reset removes or normalizes selected default styles so that we can control the appearance ourselves.*/
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+    margin: 0;
+}
+
+
+/* ========================================
+   3. GLOBAL STYLES
+======================================== */
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   4. TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3 {
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+h1 {
+    font-size: var(--font-size-2xl);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+}
+
+p {
+    color: var(--color-muted);
+}
+
+
+/* ========================================
+   5. REUSABLE CLASSES
+======================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    /*Centers the container horizontally.*/
+    margin-inline: auto;
+    /*Adds internal space on both horizontal sides.*/
+    padding-inline: var(--container-padding);
+}
+
+.highlight {
+    color: var(--color-accent);
+}
+
+.section-label {
+    /*makes an element behave like text or a link while allowing width, height, and margins/padding like a block element.*/
+    display: inline-block;
+    color: var(--color-accent);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   6. GLOBAL ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+    /*When someone navigates the website using the Tab key, they should be able to identify which element currently has keyboard focus.*/
+    /*Unlike a border, an outline doesn't occupy space in the CSS box model and therefore doesn't change the layout.*/
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   7. SHARED COMPONENTS
+======================================== */
+
+main section {
+    /*Controls the vertical padding in our website.*/
+    padding-block: var(--spacing-3xl);
+}
+
+.section-label {
+    margin-bottom: var(--spacing-md);
+}
+
+.primary-button,
+.subscription-form button {
+    /*- Allows an element to remain inline while respecting its padding and dimensions.*/
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    border: none;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    text-align: center;
+}
+
+.subscription-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.subscription-form label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.subscription-form input {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-pill);
+}
+
+.subscription-form input::placeholder {
+    /*A pseudo-element that allows us to style placeholder text.*/
+    color: var(--color-muted);
+}
+
+/* ========================================
+   8. HEADER AND NAVIGATION
+======================================== */
+
+.site-header {
+     /*Controls the vertical padding in our website.*/
+    padding-block: var(--spacing-lg);
+}
+
+.site-header .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    color: var(--color-accent);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+}
+
+/* ========================================
+   9. HERO SECTION
+======================================== */
+
+.hero {
+    text-align: center;
+    padding-block: var(--spacing-4xl);
+
+    background-image: radial-gradient(
+        ellipse at top left,
+        rgba(214, 249, 138, 0.12),
+        transparent 60%
+    );
+
+    /*
+    Creates an ellipse-shaped gradient
+    Positions its center in the top-left corner
+
+    The pale green color
+
+    214 — red amount (0–255)
+    249 — green amount (0–255)
+    138 — blue amount (0–255)
+    0.12 — opacity, from 0 (fully transparent) to 1 (fully visible)
+
+    The glow becomes fully transparent by 60% of the gradient radius
+    Outside that region, the background remains unchanged
+    */
+}
+
+.hero h1 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero p {
+    max-width: 600px;
+    margin-inline: auto;
+    margin-bottom: var(--spacing-xl);
+}
+
+.hero .subscription-form {
+    max-width: 450px;
+    /* automatically calculates the start and end margins of an element.*/
+    margin-inline: auto;
+}
+
+.hero .subscription-form label {
+    text-align: left;
+}
+
+/* ========================================
+   10. ABOUT US SECTION
+======================================== */
+
+.about .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.about h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.about p {
+    margin-bottom: var(--spacing-lg);
+}
+
+.about-image {
+    width: 100%;
+    /*keeps the element at a width-to-height ratio of 4:3. For example, 400px wide becomes 300px high.*/
+    aspect-ratio: 4 / 3;
+    /* controls an <img> or <video> inside that box. It scales/crops it to fill the box without distortion.*/
+    object-fit: cover;
+    border-radius: var(--radius-card);
+}
+
+/* ========================================
+   11. SERVICES SECTION
+======================================== */
+
+.services .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.services h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    padding: 0;
+    list-style: none;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    /*tells a flex item not to shrink when there isn’t enough horizontal (or vertical) space in the flex container.*/
+    flex-shrink: 0;
+}
+
+.service-item h3 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.service-item p {
+    font-size: var(--font-size-sm);
+}
+
+/* ========================================
+   12. FAQ AND NEWSLETTER SECTION
+======================================== */
+
+.faq .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+}
+
+.faq-content h2 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.faq-item {
+    padding-block: var(--spacing-md);
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+}
+
+.faq-item summary::marker {
+    /*
+    This changes the FAQ <summary> marker color to the site’s accent color.
+     <summary> is normally rendered with a ▼ or ▶ triangle, 
+    and summary::marker styles that triangle.
+    */
+    color: var(--color-accent);
+}
+
+.faq-item p {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.newsletter h3 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.newsletter p {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ========================================
+   13. TESTIMONIALS SECTION
+======================================== */
+
+.testimonials h2 {
+    margin-bottom: var(--spacing-xl);
+}
+
+.testimonials-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.testimonial-card {
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+.testimonial-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.testimonial-profile h3 {
+    font-size: var(--font-size-base);
+}
+
+.testimonial-profile p {
+    font-size: var(--font-size-sm);
+}
+
+.testimonial-card blockquote p {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.testimonial-card:first-child {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.testimonial-card:first-child p {
+    /*:first-child selects an element only when it is the first child of its parent. in this case will be amelia*/
+    color: var(--color-on-accent);
+}
+
+.testimonial-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+.testimonial-controls a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    text-decoration: none;
+}
+
+/* ========================================
+   14. FOOTER
+======================================== */
+
+.site-footer {
+    padding-block: var(--spacing-xl);
+    background-color: var(--color-footer);
+}
+
+.site-footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: var(--font-size-sm);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+}
+
+.footer-links li:last-child a {
+    /*
+    Find .footer-links
+    Find an <li> that is its parent’s last child
+    Find an <a> inside that <li>
+    Apply the accent color
+    */
+    color: var(--color-accent);
+}
+
+/* ========================================
+   15. FLUID TYPOGRAPHY
+======================================== */
+
+.hero h1 {
+    font-size: clamp(
+        var(--font-size-2xl),
+        5vw,
+        var(--font-size-3xl)
+    );
+
+    /*
+    means 5% of the viewport width:
+
+    Uses --font-size-2xl if 5vw is smaller
+    Uses 5vw if it is within the range
+    Uses --font-size-3xl if 5vw is larger
+
+    So the font size grows with the screen width 
+    but never goes below or above the two configured limits.
+    */
+
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+/* ========================================
+   16. TABLET RESPONSIVE STYLES
+======================================== */
+
+@media (min-width: 48rem) {
+    /* 768px*/
+
+    /* Header */
+    .site-header .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .nav-list {
+        gap: var(--spacing-lg);
+    }
+
+
+    /* Hero subscription form */
+    .hero .subscription-form {
+        display: grid;
+        /*The fr unit represents a fraction of the available space inside a Grid container.*/
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        /*
+        minmax(0, 1fr) — the first column takes available space but can never become smaller than 0
+        auto — the second column is only as wide as its content
+        */
+    }
+
+    .hero .subscription-form label {
+        /* grid-column: 1 / -1 means that the element extends from the first line to the last line.*/
+        /*The form contains three elements: a label, an input and a button.
+         We want the label to occupy the entire first row, 
+        while the input and button share the second row.*/
+        grid-column: 1 / -1;
+    }
+
+    .subscription-form input {
+        min-width: 0;
+    }
+
+
+    /* About Us */
+    .about .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--spacing-2xl);
+    }
+
+
+    /* Services */
+    .services .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--spacing-2xl);
+    }
+
+
+    /* FAQ and Newsletter */
+    .faq .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: var(--spacing-2xl);
+    }
+
+}
+
+/* ========================================
+   17. DESKTOP RESPONSIVE STYLES
+======================================== */
+
+@media (min-width: 64rem) {
+    /*1024px*/
+
+    /* Section spacing */
+    main section {
+        padding-block: var(--spacing-4xl);
+    }
+
+
+    /* Typography */
+    h2 {
+        font-size: var(--font-size-2xl);
+    }
+
+
+    /* Navigation */
+    .nav-list {
+        gap: var(--spacing-xl);
+    }
+
+    .nav-list a {
+        font-size: var(--font-size-base);
+    }
+
+
+    /* Hero */
+    .hero {
+        padding-block: 8rem;
+    }
+
+    .hero .subscription-form {
+        max-width: 500px;
+    }
+
+
+    /* Two-column sections */
+    .about .container,
+    .services .container,
+    .faq .container {
+        gap: var(--spacing-3xl);
+    }
+
+
+    /* Newsletter */
+    .newsletter h3 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .newsletter .subscription-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .newsletter .subscription-form label {
+        grid-column: 1 / -1;
+    }
+
+
+    /* Testimonials */
+    .testimonials-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    .testimonial-card {
+        padding: var(--spacing-xl);
+    }
+
+
+    /* Footer */
+    .site-footer .container {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+}
+
+/* ========================================
+   18. MOBILE NAVIGATION
+======================================== */
+
+.site-header .container {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.main-nav {
+    display: none;
+}
+
+.mobile-menu {
+    /*	Establishes a positioning reference for the dropdown.*/
+    position: relative;
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.menu-toggle::-webkit-details-marker {
+    /*
+    ::-webkit-details-marker — targets the browser-generated disclosure marker
+    */
+    display: none;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: var(--radius-pill);
+}
+
+/* Mobile navigation panel */
+.mobile-nav {
+    /*	Removes the dropdown from the normal document flow.*/
+    position: absolute;
+    /*Places the dropdown below its positioning container.*/
+    top: 100%;
+    /*Aligns it with the right edge of that container.*/
+    right: 0;
+    /*	Helps place it above surrounding content.*/
+    z-index: 10;
+
+    width: min(260px, calc(100vw - 2.5rem));
+    /*
+    260px — preferred maximum width
+    100vw - 2.5rem — full viewport width minus 40px by default
+
+    So the element fits exactly within the screen.
+    Its purpose is to prevent it from becoming wider than 260px
+    or extending outside a narrow viewport.
+    */
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+.mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: 0;
+    list-style: none;
+}
+
+.mobile-nav-list a {
+    display: block;
+    padding-block: var(--spacing-xs);
+    text-decoration: none;
+}
+
+/* Desktop navigation */
+@media (min-width: 48rem) {
+    .mobile-menu {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+    }
+}
+
+.menu-toggle span {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mobile-menu[open] .menu-toggle span:nth-child(1) {
+    /*translateY() moves an element vertically, while rotate() changes its angle.
+    We combine these functions to transform the first
+    and third hamburger lines into an X.*/
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu[open] .menu-toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu[open] .menu-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ========================================
+   19. TESTIMONIAL CAROUSEL
+======================================== */
+
+.testimonials-list {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+
+    /*Enables horizontal scrolling when necessary.*/
+    overflow-x: auto;
+    /*Requires scrolling to settle at a horizontal snap point.*/
+    scroll-snap-type: x mandatory;
+    /*Creates smooth scrolling for anchor navigation.*/
+    scroll-behavior: smooth;
+
+    padding-bottom: var(--spacing-sm);
+}
+
+.testimonial-card {
+    min-width: 0;
+    /*Uses the beginning of each card as a snap point.*/
+    scroll-snap-align: start;
+    overflow-wrap: anywhere;
+}
+
+/* Circular indicators */
+.testimonial-controls a {
+    width: 32px;
+    height: 32px;
+    background-color: transparent;
+}
+
+.testimonial-controls a::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-muted);
+}
+
+.testimonial-controls a:hover::before,
+.testimonial-controls a:focus-visible::before {
+    background-color: var(--color-accent);
+}
+
+/* Highlight the selected testimonial */
+.testimonial-card:target {
+    box-shadow: inset 0 0 0 3px var(--color-muted);
+}
+
+.testimonial-card:focus-visible {
+    outline-offset: -4px;
+}
+
+/* Tablet layout */
+@media (min-width: 48rem) {
+    .testimonials-list {
+        grid-auto-columns: calc(
+            (100% - var(--spacing-md)) / 2
+        );
+    }
+}
+
+/* Desktop layout */
+@media (min-width: 64rem) {
+    .testimonials-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow-x: visible;
+        scroll-snap-type: none;
+    }
+}
+
+/* ========================================
+   20. FAQ ACCORDION
+======================================== */
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.faq-item[open] summary {
+    color: var(--color-accent);
+}
+
+.faq-item[open] p {
+    margin-top: var(--spacing-md);
+}
+
+/* ========================================
+   21. FORM VALIDATION
+======================================== */
+
+.subscription-form input:focus {
+    border-color: var(--color-accent);
+}
+
+/* Invalid email after user interaction */
+.subscription-form input:user-invalid {
+    border-color: var(--color-error);
+}
+
+/* Valid email after user interaction */
+.subscription-form input:user-valid {
+    border-color: var(--color-accent);
+}
+
+/* ========================================
+   22. INTERACTIVE STATES
+======================================== */
+
+.primary-button,
+.subscription-form button {
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.primary-button:hover,
+.subscription-form button:hover {
+    background-color: #C1E673;
+}
+
+.primary-button:active,
+.subscription-form button:active {
+    transform: scale(0.97);
+}
+
+.nav-list a,
+.mobile-nav-list a,
+.footer-links a,
+.faq-item summary {
+    transition: color 0.2s ease;
+}
+
+.nav-list a:hover,
+.mobile-nav-list a:hover,
+.footer-links a:hover,
+.faq-item summary:hover {
+    color: var(--color-accent);
+}
+
+/* ========================================
+   23. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .testimonials-list {
+        scroll-behavior: auto;
+    }
+
+    .primary-button,
+    .subscription-form button,
+    .menu-toggle span,
+    .faq-item summary::after,
+    .nav-list a,
+    .mobile-nav-list a,
+    .footer-links a,
+    .faq-item summary {
+        transition: none;
+    }
+
+    .primary-button:active,
+    .subscription-form button:active {
+        transform: none;
+    }
+}
