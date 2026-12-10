@@ -4,6 +4,10 @@ Important notes:
 - align-items controls vertical alignment.
 - Flexbox: (Content alignment along one main axis.) Navigation, service items, testimonial profiles, buttons and footer.
 - CSS Grid: (Structured layouts using rows and columns.) About Us, Services, FAQ, forms and testimonial columns.
+- .gitkeep is usually an empty placeholder file. 
+Git needs a file to track, so putting .gitkeep in icons/ and images/ lets those folders show up when someone clones the repo, 
+even before you add any icons or images.
+- An SVG stores instructions for drawing shapes and lines. The browser can redraw those shapes at any size, so an icon stays sharp whether it’s tiny or fills the screen.
 */
 
 /* ========================================
@@ -27,12 +31,20 @@ Important notes:
     /* Font sizes */
     /*Relative to the root element's font size*/
     /* controls how large the text is.*/
+    /* The pixel equivalents below assume a 16px root font size. */
+    /* 0.75rem = 12px */
     --font-size-xs: 0.75rem;
+    /* 0.875rem = 14px */
     --font-size-sm: 0.875rem;
+    /* 1rem = 16px */
     --font-size-base: 1rem;
+    /* 1.25rem = 20px */
     --font-size-lg: 1.25rem;
+    /* 1.5rem = 24px */
     --font-size-xl: 1.5rem;
+    /* 2rem = 32px */
     --font-size-2xl: 2rem;
+    /* 3rem = 48px */
     --font-size-3xl: 3rem;
 
     /* Font weights */
@@ -47,13 +59,21 @@ Important notes:
     --line-height-normal: 1.6;
 
     /* Spacing */
+    /* 0.25rem = 4px */
     --spacing-xs: 0.25rem;
+    /* 0.5rem = 8px */
     --spacing-sm: 0.5rem;
+    /* 1rem = 16px */
     --spacing-md: 1rem;
+    /* 1.5rem = 24px */
     --spacing-lg: 1.5rem;
+    /* 2rem = 32px */
     --spacing-xl: 2rem;
+    /* 3rem = 48px */
     --spacing-2xl: 3rem;
+    /* 4rem = 64px */
     --spacing-3xl: 4rem;
+    /* 6rem = 96px */
     --spacing-4xl: 6rem;
 
     /* Border radius */
@@ -62,6 +82,7 @@ Important notes:
 
     /* Layout */
     --container-width: 1120px;
+    /* 1.25rem = 20px */
     --container-padding: 1.25rem;
 }
 
@@ -791,7 +812,7 @@ main section {
 
 .menu-toggle::-webkit-details-marker {
     /*
-    ::-webkit-details-marker — targets the browser-generated disclosure marker
+    This CSS hides the small triangle the browser adds to a collapsible menu.
     */
     display: none;
 }
@@ -853,22 +874,28 @@ main section {
     }
 }
 
+/*------------ Transform the hamburger into an X --------------- */
+
 .menu-toggle span {
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
+/* When a user clicks a summary, the browser automatically adds or removes the open attribute from its parent details element. */
 .mobile-menu[open] .menu-toggle span:nth-child(1) {
     /*translateY() moves an element vertically, while rotate() changes its angle.
     We combine these functions to transform the first
     and third hamburger lines into an X.*/
+    /* the original top bar moves down and becomes */
     transform: translateY(7px) rotate(45deg);
 }
 
 .mobile-menu[open] .menu-toggle span:nth-child(2) {
+    /* the original middle bar becomes invisible */
     opacity: 0;
 }
 
 .mobile-menu[open] .menu-toggle span:nth-child(3) {
+    /* the original bottom bar moves up and becomes / */
     transform: translateY(-7px) rotate(-45deg);
 }
 
@@ -878,6 +905,10 @@ main section {
 ======================================== */
 
 .testimonials-list {
+    /* 
+    This puts the items side by side, with each item taking up the full width of the container. 
+    Think of slides lined up horizontally.
+    */
     display: grid;
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -897,6 +928,9 @@ main section {
     min-width: 0;
     /*Uses the beginning of each card as a snap point.*/
     scroll-snap-align: start;
+    /* “If a word is too long to fit on a line,
+    you can split it in the middle.”
+      This keeps long words or URLs inside the testimonial card. */
     overflow-wrap: anywhere;
 }
 
@@ -908,6 +942,7 @@ main section {
 }
 
 .testimonial-controls a::before {
+    /* If you remove content: "";, the dot disappears because the browser no longer creates that piece */
     content: "";
     width: 10px;
     height: 10px;
@@ -917,21 +952,37 @@ main section {
 
 .testimonial-controls a:hover::before,
 .testimonial-controls a:focus-visible::before {
+    /* that means when you Tab to a dot’s link, the dot changes color. */
     background-color: var(--color-accent);
 }
 
 /* Highlight the selected testimonial */
 .testimonial-card:target {
+    /* 
+inset	    Puts the shadow inside the card
+First 0	    Moves it 0 pixels left or right.
+Second 0	Moves it 0 pixels up or down.
+Third 0	    Adds 0 pixels of blur, so the edge is sharp.
+3px	        Spreads it 3 pixels inward from each edge.
+
+Together, those values make the shadow look like a sharp 3-pixel border inside the card.
+    */
     box-shadow: inset 0 0 0 3px var(--color-muted);
 }
 
 .testimonial-card:focus-visible {
+    /* The outline is the line around the card. -4px pulls that line a little inside the card’s edge. */
     outline-offset: -4px;
 }
 
 /* Tablet layout */
 @media (min-width: 48rem) {
     .testimonials-list {
+        /* 
+        It makes two cards fit side by side, with room for a gap between them.
+        Start with the full width (100%), subtract the gap (var(--spacing-md)),
+        then divide what’s left by 2. That gives you the width of each card.
+        */
         grid-auto-columns: calc(
             (100% - var(--spacing-md)) / 2
         );
@@ -941,8 +992,11 @@ main section {
 /* Desktop layout */
 @media (min-width: 64rem) {
     .testimonials-list {
+        /* makes three equal-width columns. 0 lets each column shrink when space is tight, and 1fr gives each column an equal share of the space left after the gaps. */
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        /* lets you see anything that sticks out past the left or right edge. */
         overflow-x: visible;
+        /* turns off the behavior that automatically lines up a card when you stop scrolling. */
         scroll-snap-type: none;
     }
 }
@@ -960,6 +1014,7 @@ main section {
 }
 
 .faq-item summary::-webkit-details-marker {
+    /* argets the little triangle Safari adds to a <summary>. Your display: none rule hides it. */
     display: none;
 }
 
@@ -971,13 +1026,17 @@ main section {
     border-right: 2px solid var(--color-accent);
     border-bottom: 2px solid var(--color-accent);
 
+    /* turns the shape 45 degrees clockwise. In your FAQ, this turns two borders into a downward arrow. */
     transform: rotate(45deg);
     transition: transform 0.2s ease;
+    /* tells the arrow “keep your size” when a long question takes up space. */
     flex-shrink: 0;
 }
 
 .faq-item[open] summary::after {
+    /* means “apply this rule when the FAQ item is open.” The browser adds open when you click the question and removes it when you close it. */
     transform: rotate(225deg);
+    /* flips the arrow up. It starts at 45° when the FAQ is closed. Add 180° (half a turn) and you get 225°, so the arrow now points up. */
 }
 
 .faq-item[open] summary {
@@ -993,8 +1052,18 @@ main section {
 ======================================== */
 
 .subscription-form input:focus {
+    /* applies styles to the element that’s ready to receive keyboard input. 
+    For example, when you click inside an email field or press Tab to reach it, the field has focus.
+     You can then start typing. */
     border-color: var(--color-accent);
 }
+
+/* The browser provides :user-invalid and :user-valid automatically
+After the user interacts with the form,
+the browser decides which CSS selector matches:
+:user-invalid matches when the field fails the rules.
+:user-valid matches when the field passes the rules.
+- */
 
 /* Invalid email after user interaction */
 .subscription-form input:user-invalid {
@@ -1023,6 +1092,7 @@ main section {
 
 .primary-button:active,
 .subscription-form button:active {
+    /* It makes the element look 3% smaller. 1 is its normal size, so 0.97 means 97% of its original width and height. */
     transform: scale(0.97);
 }
 
@@ -1045,8 +1115,10 @@ main section {
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+    /* This block applies when someone turns on Reduce Motion in their device settings. It makes three changes on your page: */
 
     .testimonials-list {
+        /* Clicking a testimonial dot jumps straight to the card instead of sliding over to it. */
         scroll-behavior: auto;
     }
 
@@ -1058,11 +1130,13 @@ main section {
     .mobile-nav-list a,
     .footer-links a,
     .faq-item summary {
+        /* Visual changes happen instantly. For example, the hamburger turns into an X without a spinning animation. */
         transition: none;
     }
 
     .primary-button:active,
     .subscription-form button:active {
+        /* The buttons stay at their normal size when pressed. This overrides the scale(0.97) you saw earlier. */
         transform: none;
     }
 }

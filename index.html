@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,25 +37,31 @@
                 </ul>
             </nav>
 
+            <!-- 
+            In your navigation menu, clicking it opens the menu. 
+            Clicking it again closes it. The browser handles that behavior automatically.
+            The three empty <span> elements give CSS something to style into the three lines of the hamburger icon.
+            -->
+
             <details class="mobile-menu">
 
-    <summary class="menu-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-    </summary>
+                <summary class="menu-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </summary>
 
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-        <ul class="mobile-nav-list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#testimonials">Testimonials</a></li>
-        </ul>
-    </nav>
+                <nav class="mobile-nav" aria-label="Mobile navigation">
+                    <ul class="mobile-nav-list">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </nav>
 
-</details>
+            </details>
 
         </div>
     </header>
@@ -79,12 +86,7 @@
                 <form class="subscription-form" action="#hero">
                     <label for="hero-email">Email address</label>
 
-                    <input
-                        type="email"
-                        id="hero-email"
-                        placeholder="Enter your email"
-                        required
-                    >
+                    <input type="email" id="hero-email" placeholder="Enter your email" required>
 
                     <button type="submit">Subscribe</button>
                 </form>
@@ -116,12 +118,8 @@
 
                 </div>
 
-                <img
-                    src="./assets/img/programmer.jpg"
-                    alt="Software developer working at a computer"
-                    class="about-image"
-                    loading="lazy"
-                >
+                <img src="./assets/img/programmer.jpg" alt="Software developer working at a computer"
+                    class="about-image" loading="lazy">
 
             </div>
         </section>
@@ -146,11 +144,7 @@
                 <ul class="services-list">
 
                     <li class="service-item">
-                        <img
-                            src="./assets/icons/publishing.svg"
-                            alt=""
-                            class="service-icon"
-                        >
+                        <img src="./assets/icons/publishing.svg" alt="" class="service-icon">
 
                         <div>
                             <h3>Publishing</h3>
@@ -162,11 +156,7 @@
                     </li>
 
                     <li class="service-item">
-                        <img
-                            src="./assets/icons/analytics.svg"
-                            alt=""
-                            class="service-icon"
-                        >
+                        <img src="./assets/icons/analytics.svg" alt="" class="service-icon">
 
                         <div>
                             <h3>Analytics</h3>
@@ -178,11 +168,7 @@
                     </li>
 
                     <li class="service-item">
-                        <img
-                            src="./assets/icons/support.svg"
-                            alt=""
-                            class="service-icon"
-                        >
+                        <img src="./assets/icons/support.svg" alt="" class="service-icon">
 
                         <div>
                             <h3>Support</h3>
@@ -255,12 +241,7 @@
 
                         <label for="newsletter-email">Email address</label>
 
-                        <input
-                            type="email"
-                            id="newsletter-email"
-                            placeholder="Enter your email"
-                            required
-                        >
+                        <input type="email" id="newsletter-email" placeholder="Enter your email" required>
 
                         <button type="submit">Subscribe</button>
 
@@ -282,15 +263,11 @@
                 <div class="testimonials-list">
 
                     <article id="testimonial-1" class="testimonial-card" tabindex="-1">
+                        <!-- tabindex=" " means skip this spot when I press Tab. -->
 
                         <div class="testimonial-profile">
-                            <img
-                                src="./assets/img/amelia.jpeg"
-                                alt=""
-                                class="testimonial-avatar"
-                                Allows the browser to defer loading images that are not immediately visible.
-                                loading="lazy"
-                            >
+                            <img src="./assets/img/amelia.jpeg" alt="" class="testimonial-avatar" Allows the browser to
+                                defer loading images that are not immediately visible. loading="lazy">
 
                             <div>
                                 <h3>Amelia Ortiz</h3>
@@ -312,12 +289,7 @@
                     <article id="testimonial-2" class="testimonial-card" tabindex="-2">
 
                         <div class="testimonial-profile">
-                            <img
-                                src="./assets/img/jacobo.jpeg"
-                                alt=""
-                                class="testimonial-avatar"
-                                loading="lazy"
-                            >
+                            <img src="./assets/img/jacobo.jpeg" alt="" class="testimonial-avatar" loading="lazy">
 
                             <div>
                                 <h3>Jacobo Restrepo</h3>
@@ -338,12 +310,7 @@
                     <article id="testimonial-3" class="testimonial-card" tabindex="-3">
 
                         <div class="testimonial-profile">
-                            <img
-                                src="./assets/img/mariana.jpeg"
-                                alt=""
-                                class="testimonial-avatar"
-                                loading="lazy"
-                            >
+                            <img src="./assets/img/mariana.jpeg" alt="" class="testimonial-avatar" loading="lazy">
 
                             <div>
                                 <h3>Mariana Quintero</h3>
@@ -394,4 +361,5 @@
     </footer>
 
 </body>
+
 </html>
